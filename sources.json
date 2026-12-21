@@ -1,0 +1,246 @@
+[
+  {
+    "name": "patterniha/Free-Configs",
+    "enabled": true,
+    "urls": [
+      "https://raw.githubusercontent.com/patterniha/Free-Configs/main/configs.txt"
+    ]
+  },
+  {
+    "name": "0xRadikal/Free-v2ray-Configs",
+    "enabled": true,
+    "urls": [
+      "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/verified/configs.txt"
+    ]
+  },
+  {
+    "name": "itsyebekhe/PSG",
+    "enabled": true,
+    "urls": [
+      "https://raw.githubusercontent.com/itsyebekhe/PSG/main/subscriptions/xray/mix"
+    ]
+  },
+  {
+    "name": "Delta-Kronecker/V2ray-Config",
+    "enabled": false,
+    "urls": [
+      "https://raw.githubusercontent.com/Delta-Kronecker/V2ray-Config/main/config/all_configs.txt"
+    ]
+  },
+  {
+    "name": "mahsanet/MahsaFreeConfig",
+    "enabled": false,
+    "urls": [
+      "https://raw.githubusercontent.com/mahsanet/MahsaFreeConfig/main/mci/sub_1.txt",
+      "https://raw.githubusercontent.com/mahsanet/MahsaFreeConfig/main/mci/sub_2.txt",
+      "https://raw.githubusercontent.com/mahsanet/MahsaFreeConfig/main/mci/sub_3.txt",
+      "https://raw.githubusercontent.com/mahsanet/MahsaFreeConfig/main/mci/sub_4.txt",
+      "https://raw.githubusercontent.com/mahsanet/MahsaFreeConfig/main/mtn/sub_1.txt",
+      "https://raw.githubusercontent.com/mahsanet/MahsaFreeConfig/main/mtn/sub_2.txt",
+      "https://raw.githubusercontent.com/mahsanet/MahsaFreeConfig/main/mtn/sub_3.txt",
+      "https://raw.githubusercontent.com/mahsanet/MahsaFreeConfig/main/mtn/sub_4.txt"
+    ]
+  },
+  {
+    "name": "iampedii/whitedns-sub",
+    "enabled": true,
+    "urls": [
+      "https://raw.githubusercontent.com/iampedii/whitedns-sub/main/base64.txt"
+    ]
+  },
+  {
+    "name": "openproxylist.com/v2ray",
+    "enabled": true,
+    "urls": [
+      "https://openproxylist.com/v2ray/rawlist/text"
+    ]
+  },
+  {
+    "name": "4n0nymou3/multi-proxy-config-fetcher",
+    "enabled": true,
+    "urls": [
+      "https://raw.githubusercontent.com/4n0nymou3/multi-proxy-config-fetcher/main/configs/proxy_configs_tested.txt"
+    ]
+  },
+  {
+    "name": "roosterkid/openproxylist",
+    "enabled": true,
+    "urls": [
+      "https://raw.githubusercontent.com/roosterkid/openproxylist/main/V2RAY_RAW.txt"
+    ]
+  },
+  {
+    "name": "arshiacomplus/v2rayExtractor",
+    "enabled": true,
+    "urls": [
+      "https://raw.githubusercontent.com/arshiacomplus/v2rayExtractor/main/mix/sub.html"
+    ]
+  },
+  {
+    "name": "ShadowException/VPN",
+    "enabled": true,
+    "urls": [
+      "https://raw.githubusercontent.com/ShadowException/VPN/main/configs/VPN-cat"
+    ]
+  },
+  {
+    "name": "zieng2/wl",
+    "enabled": true,
+    "urls": [
+      "https://raw.githubusercontent.com/zieng2/wl/main/vless_universal.txt"
+    ]
+  },
+  {
+    "name": "v2FreeHub/v2hub-configs",
+    "enabled": true,
+    "urls": [
+      "https://raw.githubusercontent.com/v2FreeHub/v2hub-configs/main/Sub-AutoUpdate"
+    ]
+  },
+  {
+    "name": "prominbro/sub",
+    "enabled": true,
+    "urls": [
+      "https://raw.githubusercontent.com/prominbro/sub/main/212.txt"
+    ]
+  },
+  {
+    "name": "Mahdi0024/ProxyCollector",
+    "enabled": true,
+    "urls": [
+      "https://raw.githubusercontent.com/Mahdi0024/ProxyCollector/master/sub/proxies.txt"
+    ]
+  },
+  {
+    "name": "luxxuria/harvester",
+    "enabled": true,
+    "urls": [
+      "https://raw.githubusercontent.com/luxxuria/harvester/main/speed_tested.txt"
+    ]
+  },
+  {
+    "name": "barry-far/v2ray-config",
+    "enabled": true,
+    "urls": [
+      "https://raw.githubusercontent.com/barry-far/V2ray-config/main/All_Configs_Sub.txt"
+    ]
+  },
+  {
+    "name": "Epodonios/v2ray-configs",
+    "enabled": false,
+    "urls": [
+      "https://raw.githubusercontent.com/Epodonios/v2ray-configs/main/All_Configs_Sub.txt"
+    ]
+  },
+  {
+    "name": "ebrasha/free-v2ray-public-list",
+    "enabled": false,
+    "urls": [
+      "https://raw.githubusercontent.com/ebrasha/free-v2ray-public-list/main/V2Ray-Config-By-EbraSha-All-Type.txt"
+    ]
+  },
+  {
+    "name": "MatinGhanbari/v2ray-configs",
+    "enabled": true,
+    "urls": [
+      "https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/main/subscriptions/v2ray/all_sub.txt"
+    ]
+  },
+  {
+    "name": "SoliSpirit/v2ray-configs",
+    "enabled": false,
+    "urls": [
+      "https://raw.githubusercontent.com/SoliSpirit/v2ray-configs/main/all_configs.txt"
+    ]
+  },
+  {
+    "name": "ripaojiedian/freenode",
+    "enabled": true,
+    "urls": [
+      "https://raw.githubusercontent.com/ripaojiedian/freenode/main/sub"
+    ]
+  },
+  {
+    "name": "Pawdroid/Free-servers",
+    "enabled": true,
+    "urls": [
+      "https://raw.githubusercontent.com/Pawdroid/Free-servers/main/sub"
+    ]
+  },
+  {
+    "name": "Leon406/SubCrawler",
+    "enabled": false,
+    "urls": [
+      "https://raw.githubusercontent.com/Leon406/SubCrawler/main/sub/share/vless",
+      "https://raw.githubusercontent.com/Leon406/SubCrawler/main/sub/share/hysteria2",
+      "https://raw.githubusercontent.com/Leon406/SubCrawler/main/sub/share/a11"
+    ]
+  },
+  {
+    "name": "ermaozi/get_subscribe",
+    "enabled": true,
+    "urls": [
+      "https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/v2ray.txt"
+    ]
+  },
+  {
+    "name": "peasoft/NoMoreWalls",
+    "enabled": true,
+    "urls": [
+      "https://raw.githubusercontent.com/peasoft/NoMoreWalls/master/list.txt"
+    ]
+  },
+  {
+    "name": "HnCgs/HomayounConfigs",
+    "enabled": true,
+    "urls": [
+      "https://raw.githubusercontent.com/HnCgs/HomayounConfigs/main/configs.txt"
+    ]
+  },
+  {
+    "name": "igareck/vpn-configs-for-russia",
+    "enabled": true,
+    "urls": [
+      "https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/main/BLACK_VLESS_RUS.txt",
+      "https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/main/BLACK_SS+All_RUS.txt",
+      "https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/main/BLACK_SS_WEAK_DPI_RUS.txt",
+      "https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/main/WHITE-CIDR-RU-all.txt",
+      "https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/main/WHITE-SNI-RU-all.txt"
+    ]
+  },
+  {
+    "name": "Danialsamadi/v2go",
+    "enabled": true,
+    "urls": [
+      "https://raw.githubusercontent.com/Danialsamadi/v2go/main/AllConfigsSub.txt"
+    ]
+  },
+  {
+    "name": "hamedp-71/Sub_Checker_Creator",
+    "enabled": true,
+    "urls": [
+      "https://raw.githubusercontent.com/hamedp-71/Sub_Checker_Creator/main/final.txt"
+    ]
+  },
+  {
+    "name": "fifthidea/TGConfeX",
+    "enabled": true,
+    "urls": [
+      "https://raw.githubusercontent.com/fifthidea/TGConfeX/main/sub/sub-full-plaintext.txt"
+    ]
+  },
+  {
+    "name": "Farid-Karimi/Config-Collector",
+    "enabled": true,
+    "urls": [
+      "https://raw.githubusercontent.com/Farid-Karimi/Config-Collector/main/mixed_iran.txt"
+    ]
+  },
+  {
+    "name": "justVisiting992/xray-Config-Collector",
+    "enabled": true,
+    "urls": [
+      "https://raw.githubusercontent.com/justVisiting992/xray-Config-Collector/main/mixed_iran.txt"
+    ]
+  }
+]
