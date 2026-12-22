@@ -7,7 +7,7 @@ them, and refreshes itself every day. Add the link once to your client
 ## Subscription link
 
 ```
-https://raw.githubusercontent.com/pkancom/config-bucket/sub/stats.json
+https://raw.githubusercontent.com/pkancom/config-bucket/sub/sub.txt
 ```
 
 The file
