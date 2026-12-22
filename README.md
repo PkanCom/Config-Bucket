@@ -7,13 +7,13 @@ them, and refreshes itself every day. Add the link once to your client
 ## Subscription link
 
 ```
-https://raw.githubusercontent.com/<owner>/<repo>/sub/sub.txt
+https://raw.githubusercontent.com/pkancom/config-bucket/sub/stats.json
 ```
 
-Replace `<owner>/<repo>` with this repository's owner and name. The file
+The file
 lives on the orphan `sub` branch and is rebuilt daily at **00:00 GMT**
 (03:30 Tehran) by GitHub Actions. Build details for the latest run are in
-[`stats.json`](https://raw.githubusercontent.com/<owner>/<repo>/sub/stats.json)
+[`stats.json`](https://raw.githubusercontent.com/pkancom/config-bucket/sub/stats.json)
 on the same branch.
 
 > ⚠️ This link is public. Anyone who knows it can use the same list.
