@@ -8,7 +8,7 @@
   },
   {
     "name": "0xRadikal/Free-v2ray-Configs",
-    "enabled": true,
+    "enabled": false,
     "urls": [
       "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/verified/configs.txt"
     ]
@@ -92,7 +92,7 @@
   },
   {
     "name": "v2FreeHub/v2hub-configs",
-    "enabled": true,
+    "enabled": false,
     "urls": [
       "https://raw.githubusercontent.com/v2FreeHub/v2hub-configs/main/Sub-AutoUpdate"
     ]
