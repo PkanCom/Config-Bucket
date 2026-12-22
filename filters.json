@@ -3,13 +3,13 @@
   "protocols": {
     "vless": true,
     "vmess": false,
-    "ss": true,
-    "trojan": true,
-    "hysteria2": true,
-    "hy2": true,
-    "tuic": true,
-    "socks": true,
-    "ssr": true
+    "ss": false,
+    "trojan": false,
+    "hysteria2": false,
+    "hy2": false,
+    "tuic": false,
+    "socks": false,
+    "ssr": false
   },
   "filters": {
     "drop_http_https": true,
