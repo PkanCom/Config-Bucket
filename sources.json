@@ -120,7 +120,7 @@
   },
   {
     "name": "barry-far/v2ray-config",
-    "enabled": true,
+    "enabled": false,
     "urls": [
       "https://raw.githubusercontent.com/barry-far/V2ray-config/main/All_Configs_Sub.txt"
     ]
@@ -224,7 +224,7 @@
   },
   {
     "name": "fifthidea/TGConfeX",
-    "enabled": true,
+    "enabled": false,
     "urls": [
       "https://raw.githubusercontent.com/fifthidea/TGConfeX/main/sub/sub-full-plaintext.txt"
     ]
