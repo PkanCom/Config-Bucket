@@ -238,7 +238,7 @@
   },
   {
     "name": "justVisiting992/xray-Config-Collector",
-    "enabled": true,
+    "enabled": false,
     "urls": [
       "https://raw.githubusercontent.com/justVisiting992/xray-Config-Collector/main/mixed_iran.txt"
     ]
