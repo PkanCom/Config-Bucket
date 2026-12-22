@@ -3,7 +3,8 @@
 
 Pipeline (in order):
   1. Fetch enabled sources from sources.json (disabled ones are skipped).
-  2. Decode base64 subscriptions; drop http/https lines and all vmess.
+  2. Decode base64 subscriptions; drop http/https lines and protocols
+     disabled in filters.json (vmess is off by default).
   3. PattNG-style validity filter (bad UUID, empty host, bad port,
      legacy Shadowsocks ciphers, malformed lines).
   4. Deep parameter validation (allowInsecure, Reality without public
@@ -41,7 +42,47 @@ PING_CONCURRENCY = 250
 VARIANT_CAP = 10
 MIN_FINAL = 1000  # refuse to publish a suspiciously small result
 
-KEPT_SCHEMES = {"vless", "ss", "trojan", "hysteria2", "hy2", "tuic", "socks", "ssr"}
+ALL_SCHEMES = {"vless", "vmess", "ss", "trojan", "hysteria2", "hy2",
+               "tuic", "socks", "ssr"}
+
+DEFAULT_FILTERS = {
+    "protocols": {name: name != "vmess" for name in ALL_SCHEMES},
+    "filters": {
+        "drop_http_https": True,
+        "validity": True,
+        "deep_validation": {"enabled": True, "drop_allow_insecure": True,
+                            "reality_require_pbk_sni": True,
+                            "flow_requires_tls": True,
+                            "trojan_requires_tls": True},
+        "dns_check": True,
+        "drop_private_ip": True,
+        "dedupe": True,
+        "tcp_ping": {"enabled": True, "timeout_seconds": PING_TIMEOUT,
+                     "concurrency": PING_CONCURRENCY,
+                     "exempt_udp_protocols": True},
+        "variant_cap": {"enabled": True, "max_per_server": VARIANT_CAP},
+        "naming": {"enabled": True, "emoji_flag": True, "geoip_lookup": True},
+    },
+    "min_final_configs": MIN_FINAL,
+}
+
+
+def load_filters(path):
+    """Load filters.json over the defaults (missing keys keep defaults)."""
+    cfg = json.loads(json.dumps(DEFAULT_FILTERS))
+    try:
+        with open(path, encoding="utf-8") as fh:
+            user = json.load(fh)
+    except FileNotFoundError:
+        return cfg
+    def merge(dst, src):
+        for key, value in src.items():
+            if isinstance(value, dict) and isinstance(dst.get(key), dict):
+                merge(dst[key], value)
+            else:
+                dst[key] = value
+    merge(cfg, user)
+    return cfg
 UDP_SCHEMES = {"hysteria2", "hy2", "tuic"}
 SS_METHODS = {
     "aes-128-gcm", "aes-192-gcm", "aes-256-gcm",
@@ -98,6 +139,8 @@ class Config:
         self.credential = ""
         if self.scheme == "ssr":
             self._parse_ssr(body)
+        elif self.scheme == "vmess":
+            self._parse_vmess(body)
         else:
             self._parse_url(body)
 
@@ -136,6 +179,20 @@ class Config:
         self.port = int(fields[1])
         self.credential = ":".join(fields[2:])
 
+    def _parse_vmess(self, body):
+        payload = body.split("://", 1)[1]
+        data = json.loads(b64decode_loose(payload).decode("utf-8", "replace"))
+        self.host = str(data.get("add", "")).strip().lower()
+        self.port = int(data.get("port") or 0)
+        self.credential = str(data.get("id", ""))
+        if not self.remark:
+            self.remark = str(data.get("ps", ""))
+        self.params = {
+            "type": str(data.get("net", "")),
+            "security": "tls" if str(data.get("tls", "")).lower() == "tls" else "",
+            "sni": str(data.get("sni") or data.get("host") or ""),
+        }
+
     @property
     def identity(self):
         """Exact-dedupe key: the whole config without its remark."""
@@ -150,27 +207,33 @@ class Config:
         return (self.scheme, self.host, self.port, self.credential)
 
 
-def is_valid(cfg):
+def is_valid(cfg, F):
     """PattNG-style validity plus deep parameter checks."""
-    if cfg.scheme not in KEPT_SCHEMES:
+    if cfg.scheme not in ALL_SCHEMES:
         return False
+    if not F["filters"]["validity"]:
+        return bool(cfg.host and cfg.port)
     if not cfg.host or not (1 <= cfg.port <= 65535):
         return False
     p = cfg.params
-    if p.get("allowinsecure") in ("1", "true") or p.get("insecure") in ("1", "true"):
+    deep = F["filters"]["deep_validation"]
+    if deep["enabled"] and deep["drop_allow_insecure"] and (
+            p.get("allowinsecure") in ("1", "true")
+            or p.get("insecure") in ("1", "true")):
         return False
     security = p.get("security", "").lower()
-    if cfg.scheme == "vless":
+    if cfg.scheme in ("vless", "vmess"):
         if not UUID_RE.match(cfg.credential):
             return False
         if p.get("encryption", "none").lower() not in ("", "none"):
             return False
-        if p.get("flow") and security not in ("tls", "reality"):
+        if deep["enabled"] and deep["flow_requires_tls"] and p.get("flow") \
+                and security not in ("tls", "reality"):
             return False
     elif cfg.scheme == "trojan":
         if not cfg.credential:
             return False
-        if security == "none":
+        if deep["enabled"] and deep["trojan_requires_tls"] and security == "none":
             return False
     elif cfg.scheme == "ss":
         if p.get("_ss_method") not in SS_METHODS:
@@ -182,18 +245,19 @@ def is_valid(cfg):
         uuid = cfg.credential.split(":", 1)[0]
         if not UUID_RE.match(uuid):
             return False
-    if security == "reality":
+    if security == "reality" and deep["enabled"] \
+            and deep["reality_require_pbk_sni"]:
         if len(p.get("pbk", "")) < 20 or not p.get("sni"):
             return False
     return True
 
 
-def resolve_hosts(hosts):
+def resolve_hosts(hosts, drop_private=True):
     """Resolve hostnames; return {host: [public IPs]} (empty = drop)."""
     def one(host):
         try:
             ip = ipaddress.ip_address(host)
-            return host, [str(ip)] if ip.is_global else []
+            return host, [str(ip)] if ip.is_global or not drop_private else []
         except ValueError:
             pass
         try:
@@ -204,7 +268,7 @@ def resolve_hosts(hosts):
         for info in infos:
             addr = info[4][0]
             try:
-                if ipaddress.ip_address(addr).is_global and addr not in ips:
+                if (ipaddress.ip_address(addr).is_global or not drop_private) and addr not in ips:
                     ips.append(addr)
             except ValueError:
                 continue
@@ -214,9 +278,9 @@ def resolve_hosts(hosts):
         return dict(pool.map(one, hosts))
 
 
-async def tcp_ping(endpoints):
+async def tcp_ping(endpoints, timeout=PING_TIMEOUT, concurrency=PING_CONCURRENCY):
     """One TCP connection per unique endpoint; return the answering set."""
-    sem = asyncio.Semaphore(PING_CONCURRENCY)
+    sem = asyncio.Semaphore(concurrency)
     alive = set()
 
     async def probe(host, ips, port):
@@ -224,7 +288,7 @@ async def tcp_ping(endpoints):
             for ip in ips or [host]:
                 try:
                     _, writer = await asyncio.wait_for(
-                        asyncio.open_connection(ip, port), PING_TIMEOUT)
+                        asyncio.open_connection(ip, port), timeout)
                     writer.close()
                     alive.add((host, port))
                     return
@@ -301,6 +365,7 @@ def apply_variant_cap(configs, cap=VARIANT_CAP):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--sources", default="sources.json")
+    ap.add_argument("--filters", default="filters.json")
     ap.add_argument("--output", default="sub.txt")
     ap.add_argument("--stats", default="stats.json")
     ap.add_argument("--skip-dns", action="store_true")
@@ -310,6 +375,8 @@ def main():
 
     with open(args.sources, encoding="utf-8") as fh:
         sources = json.load(fh)
+    F = load_filters(args.filters)
+    FLT = F["filters"]
 
     stats = {"generated_at": datetime.datetime.now(datetime.timezone.utc)
              .isoformat(timespec="seconds"), "sources": {}}
@@ -326,13 +393,19 @@ def main():
                 continue
             for line in lines:
                 scheme = line.split("://", 1)[0].lower() if "://" in line else ""
-                if scheme in ("http", "https", "vmess", ""):
+                if scheme == "":
+                    continue
+                if scheme in ("http", "https"):
+                    if FLT["drop_http_https"]:
+                        continue
+                    scheme = "http"  # kept only if explicitly allowed below
+                if not F["protocols"].get(scheme, False):
                     continue
                 try:
                     cfg = Config(line, src["name"])
                 except Exception:
                     continue
-                if is_valid(cfg):
+                if is_valid(cfg, F):
                     configs.append(cfg)
                     kept += 1
         stats["sources"][src["name"]] = kept
@@ -340,38 +413,47 @@ def main():
     stats["after_validity"] = len(configs)
 
     # Exact dedupe within and across sources, ignoring remarks.
-    seen, unique = set(), []
-    for cfg in configs:
-        if cfg.identity not in seen:
-            seen.add(cfg.identity)
-            unique.append(cfg)
-    configs = unique
+    if FLT["dedupe"]:
+        seen, unique = set(), []
+        for cfg in configs:
+            if cfg.identity not in seen:
+                seen.add(cfg.identity)
+                unique.append(cfg)
+        configs = unique
     stats["after_dedupe"] = len(configs)
 
     # DNS / private-IP filter.
-    if not args.skip_dns:
-        resolved = resolve_hosts({c.host for c in configs})
+    if FLT["dns_check"] and not args.skip_dns:
+        resolved = resolve_hosts({c.host for c in configs},
+                                 drop_private=FLT["drop_private_ip"])
         configs = [c for c in configs if resolved.get(c.host)]
         for cfg in configs:
             cfg.ips = resolved[cfg.host]
         stats["after_dns"] = len(configs)
 
     # TCP ping, once per unique endpoint. UDP protocols are exempt.
-    if not args.skip_ping:
+    ping = FLT["tcp_ping"]
+    if ping["enabled"] and not args.skip_ping:
+        exempt = UDP_SCHEMES if ping["exempt_udp_protocols"] else set()
         endpoints = {}
         for cfg in configs:
-            if cfg.scheme not in UDP_SCHEMES:
+            if cfg.scheme not in exempt:
                 endpoints.setdefault(cfg.endpoint, cfg.ips)
-        alive = asyncio.run(tcp_ping(endpoints))
+        alive = asyncio.run(tcp_ping(
+            endpoints, timeout=float(ping["timeout_seconds"]),
+            concurrency=int(ping["concurrency"])))
         configs = [c for c in configs
-                   if c.scheme in UDP_SCHEMES or c.endpoint in alive]
+                   if c.scheme in exempt or c.endpoint in alive]
         stats["after_tcp_ping"] = len(configs)
 
-    configs = apply_variant_cap(configs)
+    if FLT["variant_cap"]["enabled"]:
+        configs = apply_variant_cap(
+            configs, cap=int(FLT["variant_cap"]["max_per_server"]))
     stats["after_variant_cap"] = len(configs)
 
     # Country flags: prefer a flag already in the remark, else GeoIP.
-    if not args.skip_geoip:
+    naming = FLT["naming"]
+    if naming["enabled"] and naming["geoip_lookup"] and not args.skip_geoip:
         need = [c.ips[0] for c in configs if c.ips and not FLAG_RE.search(c.remark)]
         countries = lookup_countries(need)
         for cfg in configs:
@@ -387,13 +469,18 @@ def main():
         else:
             cc = cfg.country or "??"
             flag = flag_emoji(cfg.country)
-        name = f"{flag} {cc} | {cfg.scheme.upper()} | {cfg.source} | {i}"
-        lines.append(cfg.identity + "#" + urllib.parse.quote(name))
+        if naming["enabled"]:
+            prefix = f"{flag} " if naming["emoji_flag"] else ""
+            name = f"{prefix}{cc} | {cfg.scheme.upper()} | {cfg.source} | {i}"
+            lines.append(cfg.identity + "#" + urllib.parse.quote(name))
+        else:
+            lines.append(cfg.raw)
 
     stats["final"] = len(lines)
     stats["protocols"] = dict(collections.Counter(c.scheme for c in configs))
-    if len(lines) < MIN_FINAL and not (args.skip_ping or args.skip_dns):
-        print(f"final count {len(lines)} below {MIN_FINAL}; not publishing",
+    min_final = int(F["min_final_configs"])
+    if len(lines) < min_final and not (args.skip_ping or args.skip_dns):
+        print(f"final count {len(lines)} below {min_final}; not publishing",
               file=sys.stderr)
         return 1
     with open(args.output, "w", encoding="utf-8") as fh:

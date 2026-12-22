@@ -1,0 +1,44 @@
+{
+  "_comment": "Toggle filters and protocols here. true = keep/enabled, false = drop/disabled. Changes apply on the next workflow run.",
+  "protocols": {
+    "vless": true,
+    "vmess": false,
+    "ss": true,
+    "trojan": true,
+    "hysteria2": true,
+    "hy2": true,
+    "tuic": true,
+    "socks": true,
+    "ssr": true
+  },
+  "filters": {
+    "drop_http_https": true,
+    "validity": true,
+    "deep_validation": {
+      "enabled": true,
+      "drop_allow_insecure": true,
+      "reality_require_pbk_sni": true,
+      "flow_requires_tls": true,
+      "trojan_requires_tls": true
+    },
+    "dns_check": true,
+    "drop_private_ip": true,
+    "dedupe": true,
+    "tcp_ping": {
+      "enabled": true,
+      "timeout_seconds": 3,
+      "concurrency": 250,
+      "exempt_udp_protocols": true
+    },
+    "variant_cap": {
+      "enabled": true,
+      "max_per_server": 10
+    },
+    "naming": {
+      "enabled": true,
+      "emoji_flag": true,
+      "geoip_lookup": true
+    }
+  },
+  "min_final_configs": 1000
+}

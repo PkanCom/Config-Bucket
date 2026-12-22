@@ -7,13 +7,13 @@ them, and refreshes itself every day. Add the link once to your client
 ## Subscription link
 
 ```
-https://raw.githubusercontent.com/pkancom/config-bucket/sub/sub.txt
+https://raw.githubusercontent.com/<owner>/<repo>/sub/sub.txt
 ```
 
-The file
+Replace `<owner>/<repo>` with this repository's owner and name. The file
 lives on the orphan `sub` branch and is rebuilt daily at **00:00 GMT**
 (03:30 Tehran) by GitHub Actions. Build details for the latest run are in
-[`stats.json`](https://raw.githubusercontent.com/pkancom/config-bucket/sub/stats.json)
+[`stats.json`](https://raw.githubusercontent.com/<owner>/<repo>/sub/stats.json)
 on the same branch.
 
 > ⚠️ This link is public. Anyone who knows it can use the same list.
@@ -26,6 +26,15 @@ Sources are listed in [`sources.json`](sources.json). Every source has an
 `enabled` flag: set it to `true` or `false` to include or exclude that
 source from the next build. A few large or dead sources are included in the
 file but left disabled.
+
+Filters and protocols are controlled in [`filters.json`](filters.json):
+under `protocols`, set a protocol to `true` to keep it or `false` to drop
+it (for example, `vmess` is `false` by default; set it to `true` to bring
+vmess back, or set `ss` to `false` to remove Shadowsocks). Under
+`filters`, every pipeline step can be switched on or off and tuned —
+TCP-ping timeout and concurrency, the per-server variant cap, DNS and
+dedupe checks, deep validation, and emoji-flag naming. Changes apply on
+the next workflow run; no code edit is needed.
 
 Each run applies, in order:
 
@@ -56,6 +65,7 @@ publishing, so the previous day's file stays in place.
 | Path | Purpose |
 | --- | --- |
 | `sources.json` | All sources with `enabled` flags |
+| `filters.json` | Protocol and filter on/off switches and settings |
 | `build.py` | The filter pipeline (Python standard library only) |
 | `.github/workflows/update.yml` | Daily build + publish to the `sub` branch |
 | `sub` branch | Generated `sub.txt` and `stats.json` (single commit) |
@@ -92,5 +102,7 @@ not guaranteed, and endpoints may stop working at any time.
 نام‌گذاری استاندارد با ایموجی پرچم کشور سرور.
 
 منبع‌ها در فایل `sources.json` هستند و با تغییر `enabled` می‌شود هر
-منبع را دستی روشن یا خاموش کرد. توجه کنید که لینک subscription عمومی
+منبع را دستی روشن یا خاموش کرد. فیلترها و پروتکل‌ها هم در فایل
+`filters.json` کنترل می‌شوند؛ مثلاً برای برگرداندن vmess کافی است مقدارش
+را `true` کنید و برای حذف ss مقدارش را `false`. توجه کنید که لینک subscription عمومی
 است و هر کسی آن را داشته باشد می‌تواند از همان لیست استفاده کند.
