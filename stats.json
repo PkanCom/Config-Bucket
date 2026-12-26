@@ -1,0 +1,36 @@
+{
+  "generated_at": "2026-12-26T04:37:05+00:00",
+  "sources": {
+    "patterniha/Free-Configs": 54,
+    "itsyebekhe/PSG": 214,
+    "iampedii/whitedns-sub": 336,
+    "openproxylist.com/v2ray": 5,
+    "4n0nymou3/multi-proxy-config-fetcher": 97,
+    "roosterkid/openproxylist": 6,
+    "arshiacomplus/v2rayExtractor": 174,
+    "ShadowException/VPN": 113,
+    "zieng2/wl": 28,
+    "prominbro/sub": 46,
+    "Mahdi0024/ProxyCollector": 3,
+    "luxxuria/harvester": 46,
+    "MatinGhanbari/v2ray-configs": 201,
+    "ripaojiedian/freenode": 18,
+    "Pawdroid/Free-servers": 5,
+    "ermaozi/get_subscribe": 85,
+    "peasoft/NoMoreWalls": 96,
+    "HnCgs/HomayounConfigs": 54,
+    "igareck/vpn-configs-for-russia": 3581,
+    "Danialsamadi/v2go": 188,
+    "hamedp-71/Sub_Checker_Creator": 2096,
+    "Farid-Karimi/Config-Collector": 90
+  },
+  "after_validity": 7536,
+  "after_dedupe": 6772,
+  "after_dns": 6739,
+  "after_tcp_ping": 6494,
+  "after_variant_cap": 6319,
+  "final": 6319,
+  "protocols": {
+    "vless": 6319
+  }
+}
